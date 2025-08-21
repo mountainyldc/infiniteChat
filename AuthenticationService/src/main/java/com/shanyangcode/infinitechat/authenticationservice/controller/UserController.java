@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
     @GetMapping("/api/v1/hello")   // 当有人访问 http://localhost:8080/api/v1/hello 时，这个方法会被调用
     public String hello() {
-        return "hi";
+        return "hi,I'm YLD";
+
     }
 }
