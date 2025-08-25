@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: AuthenticationService
+
+  # mysql配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:49152/infiniteChat?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC
+    username: root
+    password: 123456
+    # 不需要指定type，Spring Boot默认会用HikariCP
+
+  # HikariCP连接池专用配置
+    hikari:
+    # 设置最大连接池大小
+     maximum-pool-size: 10
+    # 设置最小空闲连接数
+     minimum-idle: 5
+    # 设置连接池初始化失败时的超时时间
+     initialization-fail-timeout: 10000
+    # 设置连接池的最大空闲时间
+     idle-timeout: 30000
+    # 设置连接池中连接的最大生命周期
+     max-lifetime: 60000
+    # 设置连接池的连接超时时间
+     connection-timeout: 30000
+    # 设置验证连接有效性的超时时间
+     validation-timeout: 3000
+    # 配置连接池验证SQL
+     connection-test-query: SELECT 1
+    # 设置连接池的池化管理名称
+     pool-name: HikariCP
+
+  jmx:
+    enabled: true
+
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password: 123456
+
+
+
+#  暴露健康检查和性能监控端点（health、metrics）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+# 打印 sql
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+minio:
+  url: http://127.0.0.1:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+
